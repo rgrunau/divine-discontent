@@ -16,4 +16,15 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const book = defineCollection({
+	// Load Markdown files for the Divine Discontent book
+	loader: glob({ base: './src/content/book', pattern: '**/*.md' }),
+	// Type-check frontmatter using a schema
+	schema: z.object({
+		title: z.string(),
+		description: z.string().optional(),
+		chapter: z.number(),
+	}),
+});
+
+export const collections = { blog, book };

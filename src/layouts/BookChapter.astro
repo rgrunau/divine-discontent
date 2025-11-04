@@ -1,0 +1,219 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+type Props = CollectionEntry<'book'>['data'] & {
+	previousChapter?: { slug: string; title: string } | null;
+	nextChapter?: { slug: string; title: string } | null;
+};
+
+const { title, description, chapter, previousChapter, nextChapter } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description || ''} />
+		<style>
+			main {
+				width: calc(100% - 2em);
+				max-width: 100%;
+				margin: 0 auto;
+			}
+			.book-content {
+				width: 100%;
+				max-width: 720px;
+				margin: 2em auto;
+				padding: 1em;
+				color: rgb(var(--gray-dark));
+			}
+			.chapter-header {
+				margin-bottom: 2em;
+				padding-bottom: 1em;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.chapter-number {
+				font-size: 0.875rem;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: rgb(var(--gray));
+				margin-bottom: 0.5em;
+			}
+			.chapter-title {
+				font-size: 2.5rem;
+				margin: 0 0 0.5em 0;
+				line-height: 1.2;
+			}
+			.chapter-description {
+				font-size: 1.125rem;
+				color: rgb(var(--gray));
+				font-style: italic;
+			}
+			.toc-link {
+				display: inline-block;
+				margin-bottom: 2em;
+				color: rgb(var(--accent));
+				text-decoration: none;
+				font-size: 0.9rem;
+			}
+			.toc-link:hover {
+				text-decoration: underline;
+			}
+			.navigation {
+				display: flex;
+				justify-content: space-between;
+				align-items: stretch;
+				gap: 1em;
+				margin-top: 3em;
+				padding-top: 2em;
+				border-top: 1px solid rgb(var(--gray-light));
+			}
+			.nav-button {
+				display: inline-flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 0.25em;
+				padding: 1em 1.5em;
+				background: rgb(var(--accent));
+				color: white;
+				text-decoration: none;
+				border-radius: 4px;
+				transition: opacity 0.2s;
+				flex: 1;
+				max-width: 48%;
+			}
+			.nav-button:hover {
+				opacity: 0.9;
+			}
+			.nav-label {
+				font-size: 0.75rem;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				opacity: 0.9;
+			}
+			.nav-title {
+				font-weight: 600;
+				font-size: 1rem;
+			}
+			.nav-button.prev {
+				text-align: left;
+			}
+			.nav-button.prev .nav-label::before {
+				content: '← ';
+			}
+			.nav-button.next {
+				text-align: right;
+				align-items: flex-end;
+				margin-left: auto;
+			}
+			.nav-button.next .nav-label::after {
+				content: ' →';
+			}
+			.nav-spacer {
+				flex: 1;
+				max-width: 48%;
+			}
+
+			/* Mobile optimizations */
+			@media (max-width: 640px) {
+				.book-content {
+					padding: 1em 0.75em;
+					margin: 1em auto;
+				}
+				.chapter-title {
+					font-size: 2rem;
+				}
+				.navigation {
+					flex-direction: column;
+					gap: 0.75em;
+				}
+				.nav-button {
+					max-width: 100%;
+					width: 100%;
+				}
+				.nav-button.prev,
+				.nav-button.next {
+					margin-left: 0;
+				}
+				.nav-spacer {
+					display: none;
+				}
+			}
+
+			/* Typography improvements for reading */
+			.book-content :global(p) {
+				line-height: 1.75;
+				margin-bottom: 1.25em;
+			}
+			.book-content :global(h1),
+			.book-content :global(h2),
+			.book-content :global(h3) {
+				margin-top: 1.5em;
+				margin-bottom: 0.75em;
+				line-height: 1.3;
+			}
+			.book-content :global(blockquote) {
+				margin: 1.5em 0;
+				padding-left: 1.5em;
+				border-left: 3px solid rgb(var(--accent));
+				font-style: italic;
+				color: rgb(var(--gray));
+			}
+			.book-content :global(ul) {
+				line-height: 1.75;
+				margin-bottom: 1.25em;
+			}
+			.book-content :global(table) {
+				width: 100%;
+				border-collapse: collapse;
+				margin: 1.5em 0;
+			}
+			.book-content :global(th),
+			.book-content :global(td) {
+				padding: 0.75em;
+				border: 1px solid rgb(var(--gray-light));
+			}
+			.book-content :global(th) {
+				background: rgb(var(--gray-light));
+				font-weight: 600;
+			}
+		</style>
+	</head>
+
+	<body>
+		<Header />
+		<main>
+			<div class="book-content">
+				<a href="/book" class="toc-link">← Table of Contents</a>
+
+				<div class="chapter-header">
+					<div class="chapter-number">Chapter {chapter}</div>
+					<h1 class="chapter-title">{title}</h1>
+					{description && <p class="chapter-description">{description}</p>}
+				</div>
+
+				<slot />
+
+				<nav class="navigation">
+					{previousChapter ? (
+						<a href={`/book/${previousChapter.slug}`} class="nav-button prev">
+							<span class="nav-label">Previous</span>
+							<span class="nav-title">{previousChapter.title}</span>
+						</a>
+					) : (
+						<div class="nav-spacer"></div>
+					)}
+
+					{nextChapter && (
+						<a href={`/book/${nextChapter.slug}`} class="nav-button next">
+							<span class="nav-label">Next</span>
+							<span class="nav-title">{nextChapter.title}</span>
+						</a>
+					)}
+				</nav>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

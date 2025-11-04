@@ -13,37 +13,40 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
+			<h1>Divine Discontent</h1>
+			<p class="subtitle">The Eternal Pursuit of Unhappiness</p>
 			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
+				<em>"We have a habit of divine discontent with our performance. It is an antidote to smugness."</em>
+				— David Ogilvy
 			</p>
 			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
+				This book explores David Ogilvy's philosophy of "divine discontent" and the 8 habits of highly creative communities.
+				Written for Ogilvy & Mather in 2009, it presents timeless principles for excellence in creative work.
 			</p>
 			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
+				<a href="/book" class="cta-link">Read the Book →</a>
 			</p>
 		</main>
 		<Footer />
+		<style>
+			.subtitle {
+				font-size: 1.25rem;
+				color: rgb(var(--gray));
+				margin-top: -0.5em;
+			}
+			.cta-link {
+				display: inline-block;
+				margin-top: 1em;
+				padding: 0.75em 1.5em;
+				background: rgb(var(--accent));
+				color: white;
+				text-decoration: none;
+				border-radius: 4px;
+				font-weight: 600;
+			}
+			.cta-link:hover {
+				opacity: 0.9;
+			}
+		</style>
 	</body>
 </html>

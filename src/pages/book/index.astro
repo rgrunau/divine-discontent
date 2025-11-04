@@ -1,0 +1,161 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const chapters = (await getCollection('book')).sort((a, b) => a.data.chapter - b.data.chapter);
+---
+
+<html lang="en">
+	<head>
+		<BaseHead
+			title="Divine Discontent - Table of Contents"
+			description="The Eternal Pursuit of Unhappiness by David Ogilvy"
+		/>
+		<style>
+			main {
+				width: calc(100% - 2em);
+				max-width: 100%;
+				margin: 0 auto;
+			}
+			.toc-container {
+				width: 100%;
+				max-width: 720px;
+				margin: 2em auto;
+				padding: 1em;
+			}
+			.book-title {
+				font-size: 2.5rem;
+				margin-bottom: 0.5em;
+				line-height: 1.2;
+			}
+			.book-subtitle {
+				font-size: 1.25rem;
+				color: rgb(var(--gray));
+				margin-bottom: 0.25em;
+			}
+			.book-author {
+				font-size: 1rem;
+				color: rgb(var(--gray));
+				font-style: italic;
+				margin-bottom: 2em;
+			}
+			.book-intro {
+				margin: 2em 0;
+				padding: 1.5em;
+				background: rgb(var(--gray-light) / 0.3);
+				border-left: 3px solid rgb(var(--accent));
+				border-radius: 4px;
+			}
+			.book-intro p {
+				margin: 0;
+				line-height: 1.6;
+				color: rgb(var(--gray-dark));
+			}
+			.chapters-list {
+				list-style: none;
+				padding: 0;
+				margin: 2em 0;
+			}
+			.chapter-item {
+				margin-bottom: 1em;
+			}
+			.chapter-link {
+				display: block;
+				padding: 1.25em;
+				background: white;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 4px;
+				text-decoration: none;
+				color: rgb(var(--gray-dark));
+				transition: all 0.2s;
+			}
+			.chapter-link:hover {
+				border-color: rgb(var(--accent));
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+			}
+			.chapter-number {
+				font-size: 0.875rem;
+				text-transform: uppercase;
+				letter-spacing: 0.05em;
+				color: rgb(var(--gray));
+				margin-bottom: 0.25em;
+			}
+			.chapter-title {
+				font-size: 1.25rem;
+				font-weight: 600;
+				margin-bottom: 0.25em;
+				color: rgb(var(--gray-dark));
+			}
+			.chapter-description {
+				font-size: 0.9rem;
+				color: rgb(var(--gray));
+				font-style: italic;
+			}
+			.start-reading {
+				display: inline-block;
+				margin-top: 2em;
+				padding: 1em 2em;
+				background: rgb(var(--accent));
+				color: white;
+				text-decoration: none;
+				border-radius: 4px;
+				font-weight: 600;
+				transition: opacity 0.2s;
+			}
+			.start-reading:hover {
+				opacity: 0.9;
+			}
+
+			@media (max-width: 640px) {
+				.toc-container {
+					padding: 1em 0.75em;
+					margin: 1em auto;
+				}
+				.book-title {
+					font-size: 2rem;
+				}
+				.chapter-link {
+					padding: 1em;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		<Header />
+		<main>
+			<div class="toc-container">
+				<h1 class="book-title">Divine Discontent</h1>
+				<p class="book-subtitle">The Eternal Pursuit of Unhappiness</p>
+				<p class="book-author">David Ogilvy (1911-1999)</p>
+
+				<div class="book-intro">
+					<p>
+						<em>"We have a habit of divine discontent with our performance. It is an antidote to smugness."</em>
+						— D.O.
+					</p>
+				</div>
+
+				<a href="/book/01-introduction" class="start-reading">Start Reading →</a>
+
+				<h2>Table of Contents</h2>
+				<ul class="chapters-list">
+					{chapters.map((chapter) => (
+						<li class="chapter-item">
+							<a href={`/book/${chapter.id}`} class="chapter-link">
+								<div class="chapter-number">Chapter {chapter.data.chapter}</div>
+								<div class="chapter-title">{chapter.data.title}</div>
+								{chapter.data.description && (
+									<div class="chapter-description">{chapter.data.description}</div>
+								)}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
