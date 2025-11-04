@@ -1,10 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
-import BaseHead from '../../components/BaseHead.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import { getCollection } from "astro:content";
+import BaseHead from "../../components/BaseHead.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
 
-const chapters = (await getCollection('book')).sort((a, b) => a.data.chapter - b.data.chapter);
+const chapters = (await getCollection("book")).sort(
+	(a, b) => a.data.chapter - b.data.chapter,
+);
 ---
 
 <html lang="en">
@@ -133,29 +135,38 @@ const chapters = (await getCollection('book')).sort((a, b) => a.data.chapter - b
 
 				<div class="book-intro">
 					<p>
-						<em>"We have a habit of divine discontent with our performance. It is an antidote to smugness."</em>
+						<em
+							>"We have a habit of divine discontent with our performance. It is
+							an antidote to smugness."</em
+						>
 						— D.O.
 					</p>
 				</div>
 
-				<a href="/book/01-introduction" class="start-reading">Start Reading →</a>
+				<a href="/book/01-introduction" class="start-reading">Start Reading →</a
+				>
 
 				<h2>Table of Contents</h2>
 				<ul class="chapters-list">
-					{chapters.map((chapter) => (
-						<li class="chapter-item">
-							<a href={`/book/${chapter.id}`} class="chapter-link">
-								<div class="chapter-number">Chapter {chapter.data.chapter}</div>
-								<div class="chapter-title">{chapter.data.title}</div>
-								{chapter.data.description && (
-									<div class="chapter-description">{chapter.data.description}</div>
-								)}
-							</a>
-						</li>
-					))}
+					{
+						chapters.map((chapter) => (
+							<li class="chapter-item">
+								<a href={`/book/${chapter.id}`} class="chapter-link">
+									<div class="chapter-number">
+										Chapter {chapter.data.chapter}
+									</div>
+									<div class="chapter-title">{chapter.data.title}</div>
+									{chapter.data.description && (
+										<div class="chapter-description">
+											{chapter.data.description}
+										</div>
+									)}
+								</a>
+							</li>
+						))
+					}
 				</ul>
 			</div>
 		</main>
-		<Footer />
 	</body>
 </html>

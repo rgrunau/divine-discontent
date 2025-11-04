@@ -1,20 +1,21 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import type { CollectionEntry } from "astro:content";
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 
-type Props = CollectionEntry<'book'>['data'] & {
+type Props = CollectionEntry<"book">["data"] & {
 	previousChapter?: { slug: string; title: string } | null;
 	nextChapter?: { slug: string; title: string } | null;
 };
 
-const { title, description, chapter, previousChapter, nextChapter } = Astro.props;
+const { title, description, chapter, previousChapter, nextChapter } =
+	Astro.props;
 ---
 
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description || ''} />
+		<BaseHead title={title} description={description || ""} />
 		<style>
 			main {
 				width: calc(100% - 2em);
@@ -60,59 +61,50 @@ const { title, description, chapter, previousChapter, nextChapter } = Astro.prop
 			.toc-link:hover {
 				text-decoration: underline;
 			}
-			.navigation {
-				display: flex;
-				justify-content: space-between;
-				align-items: stretch;
-				gap: 1em;
+			.chapter-nav {
 				margin-top: 3em;
 				padding-top: 2em;
 				border-top: 1px solid rgb(var(--gray-light));
+				display: flex;
+				justify-content: space-between;
+				gap: 1em;
 			}
 			.nav-button {
-				display: inline-flex;
-				flex-direction: column;
-				align-items: flex-start;
-				gap: 0.25em;
+				display: block;
 				padding: 1em 1.5em;
 				background: rgb(var(--accent));
 				color: white;
 				text-decoration: none;
 				border-radius: 4px;
 				transition: opacity 0.2s;
-				flex: 1;
-				max-width: 48%;
 			}
 			.nav-button:hover {
 				opacity: 0.9;
 			}
 			.nav-label {
+				display: block;
 				font-size: 0.75rem;
 				text-transform: uppercase;
 				letter-spacing: 0.05em;
 				opacity: 0.9;
+				margin-bottom: 0.25em;
 			}
 			.nav-title {
+				display: block;
 				font-weight: 600;
 				font-size: 1rem;
 			}
-			.nav-button.prev {
-				text-align: left;
-			}
 			.nav-button.prev .nav-label::before {
-				content: '← ';
+				content: "← ";
 			}
 			.nav-button.next {
 				text-align: right;
-				align-items: flex-end;
-				margin-left: auto;
 			}
 			.nav-button.next .nav-label::after {
-				content: ' →';
+				content: " →";
 			}
 			.nav-spacer {
 				flex: 1;
-				max-width: 48%;
 			}
 
 			/* Mobile optimizations */
@@ -124,17 +116,15 @@ const { title, description, chapter, previousChapter, nextChapter } = Astro.prop
 				.chapter-title {
 					font-size: 2rem;
 				}
-				.navigation {
+				.chapter-nav {
 					flex-direction: column;
 					gap: 0.75em;
 				}
 				.nav-button {
-					max-width: 100%;
 					width: 100%;
 				}
-				.nav-button.prev,
 				.nav-button.next {
-					margin-left: 0;
+					text-align: left;
 				}
 				.nav-spacer {
 					display: none;
@@ -195,25 +185,18 @@ const { title, description, chapter, previousChapter, nextChapter } = Astro.prop
 
 				<slot />
 
-				<nav class="navigation">
-					{previousChapter ? (
-						<a href={`/book/${previousChapter.slug}`} class="nav-button prev">
-							<span class="nav-label">Previous</span>
-							<span class="nav-title">{previousChapter.title}</span>
-						</a>
-					) : (
-						<div class="nav-spacer"></div>
-					)}
+				<div class="chapter-nav">
+					<a href={`/book/${previousChapter?.slug || ''}`} class="nav-button prev">
+						<span class="nav-label">Previous</span>
+						<span class="nav-title">{previousChapter?.title || 'Start'}</span>
+					</a>
 
-					{nextChapter && (
-						<a href={`/book/${nextChapter.slug}`} class="nav-button next">
-							<span class="nav-label">Next</span>
-							<span class="nav-title">{nextChapter.title}</span>
-						</a>
-					)}
-				</nav>
+					<a href={`/book/${nextChapter?.slug || ''}`} class="nav-button next">
+						<span class="nav-label">Next</span>
+						<span class="nav-title">{nextChapter?.title || 'End'}</span>
+					</a>
+				</div>
 			</div>
 		</main>
-		<Footer />
 	</body>
 </html>
